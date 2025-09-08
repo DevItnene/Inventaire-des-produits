@@ -1,6 +1,7 @@
 {
-    "products" : {
-        "Fanta" : {
+    "products" : [
+         {
+            "name" : "Fanta",
             "id" : 1,
             "description" : "Boisson...",
             "category_id" : 1,
@@ -13,7 +14,8 @@
             "created_at" : "20-10-2024",
             "updated_at" : "05-06-2025"
         },
-        "Coca-cola" : {
+        {
+            "name" : "Coca-cola",
             "id" : 2,
             "description" : "Boisson...",
             "category_id" : 1,
@@ -26,7 +28,7 @@
             "created_at" : "18-03-2025",
             "updated_at" : "11-09-2025"
         }
-    },
+    ],
     "categories" : [
         {
             "id" : 1,
@@ -41,8 +43,9 @@
             "created_at" : "01-05-2025"
         }
     ],
-    "suppliers" : {
-        "Mahamat" : {
+    "suppliers" : [
+        {
+            "name" : "Mahamat",
             "id" : 1,
             "contact_person" : "65239045",
             "email" : "mahamathassane@gmail.com",
@@ -50,5 +53,5 @@
             "address" : "Rue de 40m",
             "created_at" : "01-10-2025"
         }
-    }
+    ]
 }

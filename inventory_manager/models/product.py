@@ -1,9 +1,10 @@
-import datetime
+from .base_model import BaseModel
+from datetime import datetime
+from utils.validators import validate_price, validate_quantity
 
-
-class Product:
-    def __init__(self, id='', name='', description='', category_id='', supplier_id='', price='', cost='', quantity='', min_quantity='', sku='', created_ad='', updated_at=''):
-        self.id = id
+class Product(BaseModel):
+    def __init__(self, id=None, name='', description='', category_id=None, supplier_id=None, price=0.0, cost=0.0, quantity=0, min_quantity=0, sku=''):
+        super().__init__(id)
         self.name = name
         self.description = description
         self.category_id = category_id
@@ -13,9 +14,30 @@ class Product:
         self.quantity = quantity
         self.min_quantity = min_quantity
         self.sku = sku
-        self.created_ad = created_at=datetime.datetime.now()
-        self.updated_at = updated_at=datetime.datetime.now()
+    
+    # Valider les donnees du produit
+    def validate(self):
+        errors = []
+        
+        if not self.name or len(self.name.strip()) < 2:
+            errors.append("Le nom doit avoir au moins 2 caractères")
+
+        if not validate_price(self.price):
+            errors.append("Le prix doit etre un nombre positif")
+        
+        if not validate_quantity(self.quantity):
+            errors.append("La quantité doit etre un entier positif")
+            
+        return errors
+    
+    # Mettre a jour les proprietes du produit
+    def update(self, **kwargs):
+        for key, value in kwargs.items():
+            if hasattr(self, key):
+                setattr(self, key, value)
+                
+        self.updated_at = datetime.now().isoformat()
     
     def __str__(self):
-        return f"{self.id},{self.name},{self.description},{self.category_id},{self.supplier_id},{self.price},{self.cost},{self.quantity},{self.min_quantity},{self.sku},{self.created_ad},{self.updated_at}"
+        return f"Product : {self.name} (${self.price}) - Stock {self.quantity},{self.min_quantity}"
         
