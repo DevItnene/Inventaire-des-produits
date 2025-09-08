@@ -1,0 +1,520 @@
+gestion_d'inventaire/
+├── main.py
+├── modèle/
+│   ├── init.py
+│   ├── modèle_de_base.py
+│   ├── produit.py
+│   ├── categories.py
+│   └── supplier.py
+├── services/
+│   ├── init.py
+│   ├── gestion_de_donnes.py
+│   ├── produit.py
+│   ├── categorie.py
+│   ├── supplier_service.py
+│   └── rapport.py
+├── ui/
+│   ├── init.py
+│   ├── menu_manager.py
+│   ├── product_ui.py
+│   ├── category_ui.py
+│   ├── supplier_ui.py
+│   └── report_ui.py
+├── outils/
+│   ├── init.py
+│   ├── validators.py
+│   ├── formatters.py
+│   └── decorators.py
+├── data/
+│   └── inventory.json
+└── tests/
+    ├── init.py
+    ├── test_models.py
+    └── test_services.py
+    #!/usr/bin/env python3
+"""
+acces principale du de gestion d'inventaire.
+"""
+import os
+import sys
+from ui.menu_manager import MenuManager
+from services.data_manager import DataManager
+
+def main():
+  """ fonction principale"
+    try:
+        data_manager = DataManager()
+        
+        # enregistrement
+        if not data_manager.load_data():
+            print("ya rien ici docuimment vide.")
+        
+        # affichage du menu principal
+        menu_manager = MenuManager(data_manager)
+        menu_manager.show_main_menu()
+        
+    except KeyboardInterrupt:
+        print("\n erreur!")
+        sys.exit(0)
+    except Exception as e:
+        print(f"erreur {e}")
+        sys.exit(1)
+
+if name == "__main__":
+    main()
+from abc import ABC, abstractmethod
+from datetime import datetime
+from typing import Dict, List, Any
+import uuid
+
+class BaseModel(ABC):
+    """Classe abstraite."""
+    
+    def __init__(self):
+        """Initialisation par defaut."""
+        self.id = str(uuid.uuid4())
+        self.created_at = datetime.now()
+        self.updated_at = datetime.now()
+    
+    @abstractmethod
+    def validate(self) -> List[str]:
+        pass
+    def to_dict(self) -> Dict[str, Any]:
+        """Conversion en dictionnaire.
+        
+        Returns:
+            Dict[str, Any]: Représentation dictionnaire de l'objet
+        """
+        return {
+            'id': self.id,
+            'created_at': self.created_at.isoformat(),
+            'updated_at': self.updated_at.isoformat()
+        }
+    
+    @classmethod
+    @abstractmethod
+    def from_dict(cls, data: Dict[str, Any]):
+        """Création d'un dictionnaire.
+        
+        Args:
+            data (Dict[str, Any]): Données pour initialiser l'instance
+            
+        Returns:
+            classe initialisée avec les données
+        """
+        pass
+    
+    def __str__(self):
+        """texte de l'objet."""
+        return f"{self.__class__.__name__}(id={self.id})"
+        """
+Module définissant le modèle Produit.
+"""
+from datetime import datetime
+from typing import Dict, List, Any
+from .base_model import BaseModel
+
+class Product(BaseModel):
+    """Classe représentant un produit dans l'inventaire."""
+    
+    def __init__(self, name: str, description: str = "", category_id: str = "",
+                 supplier_id: str = "", price: float = 0.0, cost: float = 0.0,
+                 quantity: int = 0, min_quantity: int = 0, sku: str = ""):
+        """Initialise un nouveau produit.
+        
+        Args:
+            name (str): Nom du produit
+            description (str): Description du produit
+            category_id (str): ID de la catégorie
+            supplier_id (str): ID du fournisseur
+            price (float): Prix de vente
+            cost (float): Coût d'achat
+            quantity (int): Quantité en stock
+            min_quantity (int): Seuil minimal de stock
+            sku (str): Code SKU unique
+        """
+        super().__init__()
+        self.name = name
+        self.description = description
+        self.category_id = category_id
+        self.supplier_id = supplier_id
+        self.price = price
+        self.cost = cost
+        self.quantity = quantity
+        self.min_quantity = min_quantity
+        self.sku = sku
+    
+    def validate(self) -> List[str]:
+        """Valide les données du produit.
+        
+        Returns:
+            List[str]: Liste des erreurs de validation
+        """
+        errors = []
+        
+        if not self.name or not self.name.strip():
+            errors.append("Le nom du produit est obligatoire")
+        
+        if len(self.name) > 100:
+            errors.append("Le nom du produit ne peut pas dépasser 100 caractères")
+        
+        if len(self.description) > 500:
+            errors.append("La description ne peut pas dépasser 500 caractères")
+        
+        if self.price < 0:
+            errors.append("Le prix ne peut pas être négatif")
+        
+        if self.cost < 0:
+            errors.append("Le coût ne peut pas être négatif")
+        
+        if self.quantity < 0:
+            errors.append("La quantité ne peut pas être négative")
+        
+        if self.min_quantity < 0:
+            errors.append("Le stock minimum ne peut pas être négatif")
+        
+        if not self.sku:
+            errors.append("Le SKU est obligatoire")
+        
+        return errors
+    
+    def to_dict(self) -> Dict[str, Any]:
+        """Convertit le produit en dictionnaire.
+        
+        Returns:
+            Dict[str, Any]: Représentation dictionnaire du produit
+        """
+        data = super().to_dict()
+        data.update({
+            'name': self.name,
+            'description': self.description,
+            'category_id': self.category_id,
+            'supplier_id': self.supplier_id,
+            'price': self.price,
+            'cost': self.cost,
+            'quantity': self.quantity,
+            'min_quantity': self.min_quantity,
+            'sku': self.sku
+        })
+        return data
+    
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]):
+        """Crée un produit depuis un dictionnaire.
+        
+        Args:
+            data (Dict[str, Any]): Données du produit
+            
+        Returns:
+            Product: Instance de produit
+        """
+        product = cls(
+            name=data.get('name', ''),
+            description=data.get('description', ''),
+            category_id=data.get('category_id', ''),
+            supplier_id=data.get('supplier_id', ''),
+            price=data.get('price', 0.0),
+            cost=data.get('cost', 0.0),
+            quantity=data.get('quantity', 0),
+            min_quantity=data.get('min_quantity', 0),
+            sku=data.get('sku', '')
+        )
+        product.id = data.get('id', product.id)
+        product.created_at = datetime.fromisoformat(data.get('created_at', datetime.now().isoformat()))
+        product.updated_at = datetime.fromisoformat(data.get('updated_at', datetime.now().isoformat()))
+        return product
+    
+    def is_low_stock(self) -> bool:"""Vérifie si le stock est bas.
+        
+        Returns:
+            bool: True si le stock est en dessous du seuil minimal
+        """
+        return self.quantity <= self.min_quantity
+    
+    def __str__(self):
+        """Représentation textuelle du produit."""
+        return f"{self.name} (SKU: {self.sku}) - Stock: {self.quantity}"
+        """
+Gestionnaire de données pour la persistance JSON.
+"""
+import json
+import os
+from typing import Dict, List, Any
+from pathlib import Path
+
+class DataManager:
+    """Gère la persistance des données en JSON."""
+    
+    def __init__(self, data_file: str = "data/inventory.json"):
+        """Initialise le gestionnaire de données.
+        
+        Args:
+            data_file (str): Chemin vers le fichier de données
+        """
+        self.data_file = data_file
+        self.data = {
+            'products': [],
+            'categories': [],
+            'suppliers': []
+        }
+    
+    def load_data(self) -> bool:
+        """Charge les données depuis le fichier JSON.
+        
+        Returns:
+            bool: True si le chargement a réussi, False sinon
+        """
+        try:
+            if not os.path.exists(self.data_file):
+                # Créer le répertoire si nécessaire
+                os.makedirs(os.path.dirname(self.data_file), exist_ok=True)
+                return False
+            
+            with open(self.data_file, 'r', encoding='utf-8') as file:
+                self.data = json.load(file)
+            return True
+        except (FileNotFoundError, json.JSONDecodeError):
+            return False
+    
+    def save_data(self) -> bool:
+        """Sauvegarde les données dans le fichier JSON.
+        
+        Returns:
+            bool: True si la sauvegarde a réussi, False sinon
+        """
+        try:
+            # Créer le répertoire si nécessaire
+            os.makedirs(os.path.dirname(self.data_file), exist_ok=True)
+            
+            with open(self.data_file, 'w', encoding='utf-8') as file:
+                json.dump(self.data, file, indent=2, ensure_ascii=False)
+            return True
+        except IOError as e:
+            print(f"Erreur lors de la sauvegarde: {e}")
+            return False
+    
+    def get_all(self, entity_type: str) -> List[Dict[str, Any]]:
+        """Récupère toutes les entités d'un type.
+        
+        Args:
+            entity_type (str): Type d'entité ('products', 'categories', 'suppliers')
+            
+        Returns:
+            List[Dict[str, Any]]: Liste des entités
+        """
+        return self.data.get(entity_type, [])
+    
+    def get_by_id(self, entity_type: str, entity_id: str) -> Dict[str, Any]:
+        """Récupère une entité par son ID.
+        
+        Args:
+            entity_type (str): Type d'entité
+            entity_id (str): ID de l'entité
+            
+        Returns:
+            Dict[str, Any]: Entité ou None si non trouvée
+        """
+        for entity in self.data.get(entity_type, []):
+            if entity.get('id') == entity_id:
+                return entity
+        return None
+    
+    def add(self, entity_type: str, entity_data: Dict[str, Any]) -> bool:
+        """Ajoute une nouvelle entité.
+        
+        Args:
+            entity_type (str): Type d'entité
+            entity_data (Dict[str, Any]): Données de l'entité
+            
+        Returns:
+            bool: True si l'ajout a réussi
+        """
+        if entity_type not in self.data:
+            self.data[entity_type] = []
+        
+        self.data[entity_type].append(entity_data)
+        return self.save_data()
+    
+    def update(self, entity_type: str, entity_id: str, entity_data: Dict[str, Any]) -> bool:
+        """Met à jour une entité existante.
+        
+        Args:
+            entity_type (str): Type d'entité
+            entity_id (str): ID de l'entité
+            entity_data (Dict[str, Any]): Nouvelles données
+            
+        Returns:
+            bool: True si la mise à jour a réussi
+        """
+        for i, entity in enumerate(self.data.get(entity_type, [])):
+            if entity.get('id') == entity_id:
+                self.data[entity_type][i] = entity_data
+                return self.save_data()
+        return False
+    
+    def delete(self, entity_type: str, entity_id: str) -> bool:
+        """Supprime une entité.
+        
+        Args:
+            entity_type (str): Type d'entité
+            entity_id (str): ID de l'entité
+            
+        Returns:bool: True si la suppression a réussi
+        """
+        for i, entity in enumerate(self.data.get(entity_type, [])):
+            if entity.get('id') == entity_id:
+                del self.data[entity_type][i]
+                return self.save_data()
+        return False
+        """
+Service de gestion des produits.
+"""
+from typing import List, Tuple, Optional
+from models.product import Product
+from services.data_manager import DataManager
+
+class ProductService:
+    """Service pour la gestion des produits."""
+    
+    def __init__(self, data_manager: DataManager):
+        """Initialise le service des produits.
+        
+        Args:
+            data_manager (DataManager): Gestionnaire de données
+        """
+        self.data_manager = data_manager
+    
+    def add_product(self, product: Product) -> Tuple[bool, str]:
+        """Ajoute un nouveau produit.
+        
+        Args:
+            product (Product): Produit à ajouter
+            
+        Returns:
+            Tuple[bool, str]: (Succès, Message d'erreur)
+        """
+        # Validation
+        errors = product.validate()
+        if errors:
+            return False, " | ".join(errors)
+        
+        # Vérifier l'unicité du SKU
+        for existing_product in self.get_all_products():
+            if existing_product.sku == product.sku:
+                return False, "Un produit avec ce SKU existe déjà"
+        
+        # Ajouter le produit
+        success = self.data_manager.add('products', product.to_dict())
+        if success:
+            return True, "Produit ajouté avec succès"
+        else:
+            return False, "Erreur lors de l'ajout du produit"
+    
+    def get_product_by_id(self, product_id: str) -> Optional[Product]:
+        """Récupère un produit par son ID.
+        
+        Args:
+            product_id (str): ID du produit
+            
+        Returns:
+            Optional[Product]: Produit ou None si non trouvé
+        """
+        product_data = self.data_manager.get_by_id('products', product_id)
+        if product_data:
+            return Product.from_dict(product_data)
+        return None
+    
+    def get_all_products(self) -> List[Product]:
+        """Récupère tous les produits.
+        
+        Returns:
+            List[Product]: Liste de tous les produits
+        """
+        products_data = self.data_manager.get_all('products')
+        return [Product.from_dict(data) for data in products_data]
+    
+    def update_product(self, product: Product) -> Tuple[bool, str]:
+        """Met à jour un produit.
+        
+        Args:
+            product (Product): Produit à mettre à jour
+            
+        Returns:
+            Tuple[bool, str]: (Succès, Message d'erreur)
+        """
+        # Validation
+        errors = product.validate()
+        if errors:
+            return False, " | ".join(errors)
+        
+        # Vérifier l'unicité du SKU (exclure le produit actuel)
+        for existing_product in self.get_all_products():
+            if existing_product.sku == product.sku and existing_product.id != product.id:
+                return False, "Un autre produit avec ce SKU existe déjà"
+        
+        # Mettre à jour le produit
+        success = self.data_manager.update('products', product.id, product.to_dict())
+        if success:
+            return True, "Produit mis à jour avec succès"
+        else:
+            return False, "Erreur lors de la mise à jour du produit"
+    
+    def delete_product(self, product_id: str) -> Tuple[bool, str]:
+        """Supprime un produit.
+        
+        Args:
+            product_id (str): ID du produit à supprimer
+            
+        Returns:
+            Tuple[bool, str]: (Succès, Message d'erreur)
+        """
+        success = self.data_manager.delete('products', product_id)
+        if success:
+            return True, "Produit supprimé avec succès"
+        else:
+            return False, "Erreur lors de la suppression du produit"
+    
+    def search_products(self, search_term: str) -> List[Product]:
+        """Recherche des produits par nom ou SKU.
+        
+        Args:
+            search_term (str): Terme de recherche
+            
+        Returns:
+            List[Product]: Produits correspondants
+        """
+        search_term = search_term.lower()
+        return [
+            product for product in self.get_all_products()
+            if search_term in product.name.
+            lower() or search_term in product.sku.lower()
+        ]
+    
+    def get_low_stock_products(self) -> List[Product]:
+        """Récupère les produits en stock faible.
+        
+        Returns:
+            List[Product]: Produits avec stock faible
+        """
+        return [product for product in self.get_all_products() if product.is_low_stock()]
+    
+    def update_stock(self, product_id: str, quantity_change: int) -> Tuple[bool, str]:
+        """Met à jour le stock d'un produit.
+        
+        Args:
+            product_id (str): ID du produit
+            quantity_change (int): Changement de quantité (positif ou négatif)
+            
+        Returns:
+            Tuple[bool, str]: (Succès, Message d'erreur)
+        """
+        product = self.get_product_by_id(product_id)
+        if not product:
+            return False, "Produit non trouvé"
+        
+        new_quantity = product.quantity + quantity_change
+        if new_quantity < 0:
+            return False, "Stock insuffisant"
+        
+        product.quantity = new_quantity
+        return self.update_product(product)
