@@ -57,7 +57,7 @@ class DataManager:
         data = self._load_data()
         for entite in data[entity]:
             if entite['id'] == entity_id:
-                entity.update(new_data)
+                entite.update(new_data)
                 self._data_save(data)
                 return True
         return False

@@ -4,10 +4,10 @@ from config import settings
 
 class BaseModel:
     
-    def __init__(self, id):
+    def __init__(self, id, created_at=None, updated_at=None):
         self.id = id or self._generate_id()
-        self.created_at = datetime.now().isoformat()
-        self.updated_at = self.created_at
+        self.created_at = created_at or datetime.now().isoformat()
+        self.updated_at = updated_at or self.created_at
      
     # Generer un ID avec un timestamp en millisecondes   
     def _generate_id(self):
