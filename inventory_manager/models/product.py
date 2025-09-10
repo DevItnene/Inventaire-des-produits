@@ -1,6 +1,6 @@
-from .base_model import BaseModel
-from datetime import datetime
+from models.base_model import BaseModel
 from utils.validators import validate_price, validate_quantity
+from datetime import datetime
 
 class Product(BaseModel):
     def __init__(self, id=None, name='', description='', category_id=None, supplier_id=None, price=0.0, cost=0.0, quantity=0, min_quantity=0, sku=''):
@@ -39,5 +39,5 @@ class Product(BaseModel):
         self.updated_at = datetime.now().isoformat()
     
     def __str__(self):
-        return f"Product : {self.name} (${self.price}) - Stock {self.quantity},{self.min_quantity}"
+        return f"Produit : (id : {self.id}) {self.name} ({self.price} fcfa) - Stock {self.quantity},{self.min_quantity}"
         

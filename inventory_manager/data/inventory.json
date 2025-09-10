@@ -1,57 +1,35 @@
 {
     "products" : [
-         {
-            "name" : "Fanta",
+        {
             "id" : 1,
-            "description" : "Boisson...",
-            "category_id" : 1,
-            "supplier_id" : 1,
+            "name" : "Fanta",
+            "quantity" : 400,
             "price" : 500,
-            "cost" : 350,
-            "quantity" : 160,
-            "min_quantity" : 10,
-            "sku" : "Fa-32-Bo-1",
-            "created_at" : "20-10-2024",
-            "updated_at" : "05-06-2025"
+            "cost" : 250,
+            "category_id" : 1,
+            "supplier_id" : 1
         },
         {
-            "name" : "Coca-cola",
             "id" : 2,
-            "description" : "Boisson...",
-            "category_id" : 1,
-            "supplier_id" : 2,
+            "name" : "Coca-Cola",
+            "quantity" : 400,
             "price" : 500,
-            "cost" : 300,
-            "quantity" : 90,
-            "min_quantity" : 10,
-            "sku" : "Co-30-Bo-1",
-            "created_at" : "18-03-2025",
-            "updated_at" : "11-09-2025"
+            "cost" : 250,
+            "category_id" : 1,
+            "supplier_id" : 2
         }
     ],
     "categories" : [
         {
-            "id" : 1,
-            "name" : "Categorie 1",
-            "description" : "Boisson energisante",
-            "created_at" : "01-01-2025"
-        },
-        {
-            "id" : 2,
-            "name" : "Categorie 2",
-            "description" : "Boisson non alcoolique",
-            "created_at" : "01-05-2025"
+            "category_id" : 1
         }
     ],
     "suppliers" : [
         {
-            "name" : "Mahamat",
-            "id" : 1,
-            "contact_person" : "65239045",
-            "email" : "mahamathassane@gmail.com",
-            "phone" : "90079140",
-            "address" : "Rue de 40m",
-            "created_at" : "01-10-2025"
+            "suppliers_id" : 1
+        },
+        {
+            "suppliers_id" : 2
         }
     ]
 }

@@ -18,7 +18,7 @@ class DataManager:
                 "suppliers" : []
             }
             
-        self._data_save(initial_data)
+            self._data_save(initial_data)
 
 
     # Methode pour charger les données depuis le fichier json
@@ -46,10 +46,10 @@ class DataManager:
         return data.get(entity, [])
     
     # Methode pour ajouter une nouvelle entité
-    def add_entity(self, entity, entity_data):
+    def save_entity(self, entity, entity_data):
         data = self._load_data()
         data[entity].append(entity_data)
-        self._data_save() 
+        self._data_save(data) 
         
         
     # Methode pour modifier un element d'une entité
@@ -58,7 +58,7 @@ class DataManager:
         for entite in data[entity]:
             if entite['id'] == entity_id:
                 entity.update(new_data)
-                self._data_save()
+                self._data_save(data)
                 return True
         return False
     
@@ -70,12 +70,7 @@ class DataManager:
         data[entity] = [entite for entite in data[entity] if entite['id'] != entity_id]
         
         if len(data[entity]) < initial_len:
-            self._data_save()
+            self._data_save(data)
             return True
         else:
             return False
-        
-    
-      
-
-            

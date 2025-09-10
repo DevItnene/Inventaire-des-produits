@@ -1,38 +1,41 @@
-import json
-import datetime
+from services.data_manager import DataManager
 from models.product import Product
 
-from config.settings import INVENTORY_FILE_PATH
-class Product_Service(Product):
-    def __init__(self, filename=INVENTORY_FILE_PATH ):
-        self.product = Product().__str__()
-        self.filename = filename
-    
-    def add_product(self):
-        print("Produit")
-        print(self.product)
-        # exists_data = {}
-        # try:
-        #     with open(INVENTORY_FILE_PATH, 'r', encoding='utf-8') as file:
-        #         exists_data = json.load(file)
-        #     if self.name not in exists_data['products']:
-        #         exists_data['products'][self.name] = {
-        #             "id" : id,
-        #             "description" : self.description,
-        #             "category_id" : self.category_id,
-        #             "supplier_id" : self.supplier_id,
-        #             "price" : self.price,
-        #             "cost" : self.cost,
-        #             "quantity" : self.quantity,
-        #             "min_quantity" : self.min_quantity,
-        #             "sku" : self.sku,
-        #             "created_at" : self.created_at,
-        #             "updated_at" : self.updated_at
-        #         }
-        #         print(exists_data['products'])
-        #     else:
-        #         print(f"Le produit {self.name} existe déjà !")
-        # except Exception as e:
-        #     print("Erreur lors de l'ajout du produit : ", e)
+from config.settings import DATA_FILE_PATH
+class ProductService(Product):
+    def __init__(self):
+        self.data_manager = DataManager()
+        self.products = self._load_products()
         
+    
+    def _load_products(self):
+        products_data = self.data_manager.get_all('products')
+        return [Product(**product_data) for product_data in products_data]
+    
+    def get_all_products(self):
+        return self.products
+    
+    def get_product_by_id(self, product_id):
+        products = self.products
+        for product in self.products:
+            product_dict = product.to_dict()
+            if product_dict['id'] == product_id:
+                return product
+        return None
+    
+    def create_product(self):
+        pass
+    
+    def update_product(self, product_id, update_data):
+        pass
+    
+    def delete_product(self, product_id):
+        pass
+    
+    def get_product_by_category(self, category_id):
+        pass
+    
+    def get_low_stock_products(self, min_quantity):
+        pass
+            
     
