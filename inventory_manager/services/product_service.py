@@ -1,7 +1,6 @@
 from services.data_manager import DataManager
 from models.product import Product
 
-from config.settings import DATA_FILE_PATH
 class ProductService(Product):
     def __init__(self):
         self.data_manager = DataManager()
@@ -16,18 +15,22 @@ class ProductService(Product):
     def get_all_products(self):
         return self.products
     
-    # Methode pour obtenir un produit avec son nom
-    def get_product_by_name(self, product_name):
+    # Methode pour obtenir un produit par son nom, id de sa categorie ou son sku
+    def get_product_by_name(self, product_name=None, category_id=None, sku=None):
+        result = []
         for product in self.products:
             product_dict = product.to_dict()
-            if product_dict['name'] == product_name:
-                return product
+            if product_dict['name'] == product_name or product_dict['category_id'] == category_id or product_dict['sku'] == sku:
+                result.append(product)
+        if result:
+            return result
+
         return None
     
     # Methode pour ajouter un produit
     def add_product(self, name, description, category_id, supplier_id, price, cost, quantity, min_quantity, sku="", id=None):
 
-        product_to_add = {
+        new_product = {
                     'name' : name,
                     'description' : description,
                     'category_id' : category_id,
@@ -39,7 +42,7 @@ class ProductService(Product):
                     'sku' : sku
                 }
         
-        product = Product(**product_to_add)
+        product = Product(**new_product)
         
         errors = product.validate()
         if errors:
@@ -48,11 +51,12 @@ class ProductService(Product):
         product_dict = product.to_dict()
         self.products.append(product)
         self.data_manager.save_entity('products', product_dict)
-        
-        
+
+        return True
+                
     # Methode pour modifier un produit
     def update_product(self, name, **update_data):
-        product = self.get_product_by_name(name)
+        product = self.get_product_by_name(name)[0]
         
         if not product:
             return None, ['Produit non retrouvé']
@@ -61,7 +65,7 @@ class ProductService(Product):
         
         errors = product.validate()
         if errors:
-            return None; errors
+            return None, errors
         
         product_dict = product.to_dict()
         success = self.data_manager.update_entity('products', product_dict['id'], product_dict)
@@ -72,10 +76,15 @@ class ProductService(Product):
             None , ["Echec : la modification n'a pas été faites."]
         
     # Methode pour supprimer un produit
-    def delete_product(self, product_id):
-        pass
+    def delete_product(self, product_name):
+        try:
+            product = self.get_product_by_name(product_name).to_dict()
 
-    
+            return self.data_manager.delete_entity(entity='products', entity_id=product['id'], entity_name=product['name'])
+        except AttributeError:
+            return False
+
+
     # def get_low_stock_products(self, min_quantity):
     #     pass
             

@@ -5,6 +5,14 @@ def validate_price(price):
     except (ValueError, TypeError):
       return False
 
+
+def validate_cost(cost):
+    try:
+      cost_float = float(cost)
+      return cost_float >= 0
+    except (ValueError, TypeError):
+      return False
+
   
 def validate_quantity(quantity):
     try:

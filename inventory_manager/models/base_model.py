@@ -4,13 +4,13 @@ from config import settings
 
 class BaseModel:
     
-    def __init__(self, id, created_at=None, updated_at=None):
-        self.id = id or self._generate_id()
-        self.created_at = created_at or datetime.now().isoformat()
-        self.updated_at = updated_at or self.created_at
+    def __init__(self, **kwargs):
+        self.id = kwargs.get('id') or self.generate_id()
+        self.created_at = kwargs.get('created_at') or datetime.now().strftime('%d/%m/%Y à %H:%M:%S')
+        self.updated_at = kwargs.get('updated_at') or self.created_at
      
     # Generer un ID avec un timestamp en millisecondes   
-    def _generate_id(self):
+    def generate_id(self):
         return int(datetime.now().timestamp() * 1000)
     
     # Convertir un objet en un dictionnaire en le copiant

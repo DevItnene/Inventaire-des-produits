@@ -63,11 +63,11 @@ class DataManager:
         return False
     
     # Methode pour supprimer un element d'une entité
-    def delete_entity(self, entity, entity_id):
+    def delete_entity(self, entity, entity_id=None, entity_name=None):
         data = self._load_data()
         initial_len = len(data[entity])
         
-        data[entity] = [entite for entite in data[entity] if entite['id'] != entity_id]
+        data[entity] = [entite for entite in data[entity] if entite['id'] != entity_id or entite['name'] != entity_name]
         
         if len(data[entity]) < initial_len:
             self._data_save(data)
