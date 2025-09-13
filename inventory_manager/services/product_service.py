@@ -20,7 +20,7 @@ class ProductService(Product):
         result = []
         for product in self.products:
             product_dict = product.to_dict()
-            if product_dict['name'] == product_name or product_dict['category_id'] == category_id or product_dict['sku'] == sku:
+            if product_dict.get('name') == product_name or product_dict.get('category_id') == category_id or product_dict.get('sku') == sku:
                 result.append(product)
         if result:
             return result
@@ -68,7 +68,7 @@ class ProductService(Product):
             return None, errors
         
         product_dict = product.to_dict()
-        success = self.data_manager.update_entity('products', product_dict['id'], product_dict)
+        success = self.data_manager.update_entity('products', product_dict.get('id'), product_dict)
         
         if success:
             return product_dict, []
@@ -77,10 +77,12 @@ class ProductService(Product):
         
     # Methode pour supprimer un produit
     def delete_product(self, product_name):
+        # product = self.get_product_by_name(product_name)[0].to_dict()
+        # print(product)
+        # print(type(product))
         try:
-            product = self.get_product_by_name(product_name).to_dict()
-
-            return self.data_manager.delete_entity(entity='products', entity_id=product['id'], entity_name=product['name'])
+            product = self.get_product_by_name(product_name)[0].to_dict()
+            return self.data_manager.delete_entity(entity='products', entity_id=product.get('id'), entity_name=product.get('name'))
         except AttributeError:
             return False
 
