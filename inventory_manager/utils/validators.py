@@ -26,3 +26,12 @@ def validate_string(input_str, min_length = 2):
         return input_str
     else:
         return False
+      
+def isIdExist(data, entity, id):
+  entity_id_exist = False
+  for entite in data[entity]:
+      if id == entite['id']:
+        entity_id_exist = True
+        return True, entite
+  if not entity_id_exist:
+      return False

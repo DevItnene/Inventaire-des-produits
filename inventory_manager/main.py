@@ -75,13 +75,20 @@ def test_product_operations():
 
 
     # Suppression d'une categorie par son nom
-    result = category_service.delete_category('Gazeuse')
-    print
+    # result = category_service.delete_category('Gazeuse')
+    # print(result)
+    
+    
+    # Associer une categorie a un produit
+    result = category_service.association_categorie_product('categories', 'products', 1757717558642, 2)
+    if result:
+        print(result)
+    else:
+        print("L'association entre categorie et produit n'a pas été une réussite")
     
     
     
-    
-        
+
     
 test_product_operations()
 

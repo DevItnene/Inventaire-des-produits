@@ -67,6 +67,10 @@ class CategoryService(Category):
             return "Erreur est survenue lors de la suppression ou la categorie n'existe pas."
 
 
+    # Methode pour associer une categorie a un produit
+    def association_categorie_product(self, source_entity, destination_entity, source_entity_id, destination_entity_id):
+        result = self.data_manager.association_entity(source_entity, destination_entity, source_entity_id, destination_entity_id, target_key="category_id")
 
+        return result
 
 
