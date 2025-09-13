@@ -80,12 +80,15 @@ def test_product_operations():
     
     
     # Associer une categorie a un produit
-    result = category_service.association_categorie_product('categories', 'products', 1757717558642, 2)
-    if result:
-        print(result)
-    else:
-        print("L'association entre categorie et produit n'a pas été une réussite")
+    # result = category_service.association_categorie_product('categories', 'products', 1757717558642, 2)
+    # if result:
+    #     print(result)
+    # else:
+    #     print("L'association entre categorie et produit n'a pas été une réussite")
     
+    
+    # Afficher les produits par categorie
+    category_service.display_products_by_category()
     
     
 

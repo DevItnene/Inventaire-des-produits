@@ -5,6 +5,7 @@ class CategoryService(Category):
     def __init__(self):
         self.data_manager = DataManager()
         self.categories = self._load_categories()
+        self.products_data = self.data_manager.get_all('products')
 
     
     # Methode pour charger les categories
@@ -72,5 +73,16 @@ class CategoryService(Category):
         result = self.data_manager.association_entity(source_entity, destination_entity, source_entity_id, destination_entity_id, target_key="category_id")
 
         return result
+    
+    # Methode pour afficher les produits par categories
+    def display_products_by_category(self):
+        categories = [category.to_dict() for category in self.categories]
+        print("Affichage de tous les produits groupés par catégorie :")
+        
+        for category in categories:
+            products = [product for product in self.products_data if product.get('category_id') == category['id']]
+            print(f"\nCatégorie {category['name']} :")
+            for product in products:
+                print(f" - {product['name']} : quantité {product['quantity']}, prix {product['price']} Fcfa")
 
 
