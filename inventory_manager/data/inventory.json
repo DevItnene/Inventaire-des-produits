@@ -10,7 +10,7 @@
       "supplier_id": 1,
       "price": 500,
       "cost": 250,
-      "quantity": 417,
+      "quantity": 400,
       "min_quantity": 15,
       "sku": "Bo-En-25-27"
     },
@@ -38,7 +38,7 @@
       "supplier_id": 1,
       "price": 550,
       "cost": 100,
-      "quantity": 4,
+      "quantity": 28,
       "min_quantity": 5,
       "sku": "Bo-25-52"
     },

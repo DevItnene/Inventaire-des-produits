@@ -1,3 +1,5 @@
+# Importations concernant le formateur
+from utils.formatters import tabulate_dict_data
 # Importations concernant les produits
 from models.product import Product
 from services.product_service import ProductService
@@ -140,7 +142,7 @@ def test_product_operations():
 
     # print("============ Entrée de stocks ============")
 
-    # result = stock_service.add_stock('Fanta', 12)
+    # result = stock_service.entry_stock('Cocktail', 12)
 
     # if result == True:
     #     print("Produit revitailler avec succès.")
@@ -149,7 +151,7 @@ def test_product_operations():
 
 
     # print("============ Sortie de stocks ============")
-    # result = stock_service.soustract_stock('Fanta', 17)
+    # result = stock_service.out_of_stock('Fanta', 17)
 
     # if result == True:
     #     print("Produit sortie avec succès.")
@@ -166,27 +168,20 @@ def test_product_operations():
     #     print("Aucun produit n'est en alerte de stock.")
     
 
-    print("============ Valorisation de stocks ============")
-    result = stock_service.valorisation_stock()
-    keys = []
-    values = []
-    for product in result:
-        for key, value in product.items():
-            if key not in keys:
-                keys.append(key)
-            values.append(value)
-        # print(f"{product.get('nom')}   {product.get('quantité')}   {product.get('prix')}   {product.get('total')}")
-    from tabulate import tabulate
-    print(tabulate(
-        values,
-        headers=keys,
-        tablefmt="grid",
-        numalign="right",
-        stralign="left"
-    ))
+    # print("============ Valorisation de stocks ============")
+    # result = stock_service.stock_valuation()
+    # tabulate_dict_data(result)
+    
+    
+    print("============ Mouvements de stocks ============")
+    movements = stock_service.stock_history()
+    tabulate_dict_data(movements)
 
+    
+    
 
-
+    
+    
     
 test_product_operations()
 
