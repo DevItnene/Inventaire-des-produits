@@ -1,26 +1,26 @@
 {
   "movements": [
     {
-      "produit": "fanta",
+      "produit": "Fanta",
       "entry_stock": 10,
-      "out_of _stock": 10,
+      "out_of_stock": 10,
       "date": "02-01-2025"
     },
     {
       "produit": "Pepsi",
       "entry_stock": 10,
-      "out_of _stock": 10,
+      "out_of_stock": 10,
       "date": "02-01-2025"
     },
     {
       "produit": "Cocktail",
       "entry_stock": 12,
-      "out_of _stock": 0,
+      "out_of_stock": 0,
       "date": "15/09/2025 à 18:28:56"
     },
     {
       "produit": "Fanta",
-      "out_of _stock": 17,
+      "out_of_stock": 17,
       "date": "15/09/2025 à 18:31:22"
     }
   ]

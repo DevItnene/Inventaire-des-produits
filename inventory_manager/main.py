@@ -1,5 +1,6 @@
 # Importations concernant le formateur
 from utils.formatters import tabulate_dict_data
+
 # Importations concernant les produits
 from models.product import Product
 from services.product_service import ProductService
@@ -14,6 +15,10 @@ from services.supplier_service import SupplierService
 
 # Importations concernant la gestion de stock
 from services.stock_service import StockService
+
+# Importations concernant les reports
+from services.report_service import ReportService
+
 
 def test_product_operations():
     print("======== GESTION D'INVENTAIRE ========")
@@ -173,10 +178,14 @@ def test_product_operations():
     # tabulate_dict_data(result)
     
     
-    print("============ Mouvements de stocks ============")
-    movements = stock_service.stock_history()
-    tabulate_dict_data(movements)
-
+    # print("============ Mouvements de stocks ============")
+    # movements = stock_service.stock_history()
+    # tabulate_dict_data(movements)
+    
+    
+    print("============ Rapport d'inventaire du stock ============")
+    report_service = ReportService()
+    print(report_service.stock_inventory_report())
     
     
 

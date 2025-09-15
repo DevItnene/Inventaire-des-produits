@@ -41,6 +41,12 @@ class DataManager:
         with open(self.data_file, 'w', encoding='utf-8') as file:
            json.dump(data, file, indent=2, ensure_ascii=False)
             
+    
+    # Methode pour retourner toutes les entités
+    def get_all_entities(self):
+        all_data = self._load_data()
+        return all_data 
+    
     # Methode pour recuperer toutes les données d'une entité
     def get_all(self, entity):
         data = self._load_data()
