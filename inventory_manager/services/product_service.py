@@ -73,21 +73,15 @@ class ProductService(Product):
         if success:
             return product_dict, []
         else:
-            None , ["Echec : la modification n'a pas été faites."]
+            return None , ["Echec : la modification n'a pas été faites."]
         
     # Methode pour supprimer un produit
     def delete_product(self, product_name):
-        # product = self.get_product_by_name(product_name)[0].to_dict()
-        # print(product)
-        # print(type(product))
         try:
             product = self.get_product_by_name(product_name)[0].to_dict()
             return self.data_manager.delete_entity(entity='products', entity_id=product.get('id'), entity_name=product.get('name'))
         except AttributeError:
             return False
 
-
-    # def get_low_stock_products(self, min_quantity):
-    #     pass
             
     

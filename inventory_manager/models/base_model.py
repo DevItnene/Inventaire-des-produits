@@ -16,14 +16,6 @@ class BaseModel:
     # Convertir un objet en un dictionnaire en le copiant
     def to_dict(self):
         return self.__dict__.copy()
-
-    # Methode de sauvegarde a implementer
-    def save(self):
-        raise NotImplementedError("Erreur : méthode de sauvegarde n'est pas implementée.")
-
-    # Methode de suppression a implementer
-    def delete(self):
-        raise NotImplementedError("Erreur : méthode de suppression n'est pas implementée.")
     
     def __str__(self):
         return f"{self.__class__.__name__}(id={self.id})"

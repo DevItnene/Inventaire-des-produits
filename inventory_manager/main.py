@@ -10,15 +10,18 @@ from services.category_service import CategoryService
 from models.supplier import Supplier
 from services.supplier_service import SupplierService
 
+# Importations concernant la gestion de stock
+from services.stock_service import StockService
+
 def test_product_operations():
     print("======== GESTION D'INVENTAIRE ========")
     product_service = ProductService()
 
     # Afficher tous les produits
-    all_products = product_service.get_all_products()
-    print("\n La liste de tous les produits")
-    for product in all_products:
-        print(f"- {product.name} : Stock: {product.quantity}, Prix : {product.price} Fcfa")
+    # all_products = product_service.get_all_products()
+    # print("\n La liste de tous les produits")
+    # for product in all_products:
+    #     print(f"- {product.name} : Stock: {product.quantity}, Prix : {product.price} Fcfa")
 
 
     # Rechercher un produit
@@ -39,7 +42,7 @@ def test_product_operations():
 
 
     # Modifier un produit
-    # success, errors = product_service.update_product(name='Cocktail', price=400)
+    # success, errors = product_service.update_product(name='Cocktail', quantity=4)
     # if success:
     #     print("Modification reussie !")
     # elif errors:
@@ -117,7 +120,7 @@ def test_product_operations():
     
     
     # Associer un fournisseur a un produit
-    # result = supplier_service.association_supplier_product('suppliers', 'products', 1, 2)
+    # result = supplier_service.association_supplier_product('suppliers', 'products', 2, 2)
     # if result:
     #     print(result)
     # else:
@@ -127,6 +130,62 @@ def test_product_operations():
     # Afficher les produits par fournisseurs
     # supplier_service.display_products_by_supplier()
     
+
+    # print("=========================================================")
+
+
+    stock_service = StockService()
+
+    # Mettre a jour des stocks
+
+    # print("============ Entrée de stocks ============")
+
+    # result = stock_service.add_stock('Fanta', 12)
+
+    # if result == True:
+    #     print("Produit revitailler avec succès.")
+    # else:
+    #     print(result)
+
+
+    # print("============ Sortie de stocks ============")
+    # result = stock_service.soustract_stock('Fanta', 17)
+
+    # if result == True:
+    #     print("Produit sortie avec succès.")
+    # else:
+    #     print(result)
+
+
+    # print("============ Produits en alerte de stocks ============")
+    # alert_products = stock_service.get_low_stock_products()
+    # if alert_products:
+    #     for product in alert_products:
+    #         print(f" - id : {product.get('id')}\n - nom : {product.get('name')}\n - quantité : {product.get('quantity')}\n - prix : {product.get('price')}\n - stock minimum : {product.get('min_quantity')}\n")
+    # else:
+    #     print("Aucun produit n'est en alerte de stock.")
+    
+
+    print("============ Valorisation de stocks ============")
+    result = stock_service.valorisation_stock()
+    keys = []
+    values = []
+    for product in result:
+        for key, value in product.items():
+            if key not in keys:
+                keys.append(key)
+            values.append(value)
+        # print(f"{product.get('nom')}   {product.get('quantité')}   {product.get('prix')}   {product.get('total')}")
+    from tabulate import tabulate
+    print(tabulate(
+        values,
+        headers=keys,
+        tablefmt="grid",
+        numalign="right",
+        stralign="left"
+    ))
+
+
 
     
 test_product_operations()
