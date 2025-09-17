@@ -27,6 +27,20 @@ def validate_string(input_str, min_length = 2):
     else:
         return False
       
+def validate_product(name, price, cost, quantity):
+  errors = []
+  if not name or len(name.strip()) < 2:
+      errors.append("Le nom doit avoir au moins 2 caractères")
+  if not validate_price(price):
+      errors.append("Le prix de vente doit etre un nombre positif")
+  if not validate_cost(cost):
+      errors.append("Le prix d'achat doit etre un nombre positif")
+  if not validate_quantity(quantity):
+      errors.append("La quantité doit etre un entier positif")
+      
+  return errors      
+      
+      
 def isIdExist(data, entity, id):
   entity_id_exist = False
   for entite in data[entity]:

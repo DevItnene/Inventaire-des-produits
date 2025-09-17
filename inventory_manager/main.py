@@ -183,10 +183,22 @@ def test_product_operations():
     # tabulate_dict_data(movements)
     
     
-    print("============ Rapport d'inventaire du stock ============")
     report_service = ReportService()
-    print(report_service.stock_inventory_report())
     
+    # print("============ Rapport d'inventaire du stock ============")
+    # tabulate_dict_data(report_service.stock_inventory_report())
+    
+    
+    # print("============ Produit le plus/moins vendu ============")
+    # tabulate_dict_data(report_service.more__less_sold_products())
+    
+    
+    # print("============ Valorisation de stock total ============")
+    # print(report_service.valuation_of_stocks())
+
+
+    print("============ Exporter des rapports en CSV ============")
+    print(report_service.export_report())
     
 
     
