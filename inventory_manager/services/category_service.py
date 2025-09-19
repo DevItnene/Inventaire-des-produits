@@ -77,11 +77,10 @@ class CategoryService(Category):
     # Methode pour afficher les produits par categories
     def display_products_by_category(self):
         categories = [category.to_dict() for category in self.categories]
-        print("Affichage de tous les produits groupés par catégorie :")
         
         for category in categories:
             products = [product for product in self.products_data if product.get('category_id') == category['id']]
-            print(f"\nCatégorie {category['name']} :")
+            print(f"\n {'-'*5} Catégorie {category['name']} {'-'*5}")
             for product in products:
                 print(f" - {product['name']} : quantité {product['quantity']}, prix {product['price']} Fcfa")
 

@@ -2,14 +2,18 @@
 from utils.formatters import tabulate_dict_data
 
 # Importations concernant les produits
+from ui.product_ui import product_ui
 from models.product import Product
 from services.product_service import ProductService
 
 # Importations concernant les categories
+from ui.category_ui import category_ui
+
 from models.category import Category
 from services.category_service import CategoryService
 
 # Importations concernant les fournisseurs
+from ui.supplier_ui import supplier_ui
 from models.supplier import Supplier
 from services.supplier_service import SupplierService
 
@@ -23,6 +27,8 @@ from services.report_service import ReportService
 def test_product_operations():
     print("======== GESTION D'INVENTAIRE ========")
     product_service = ProductService()
+
+    product_ui()
 
     # Afficher tous les produits
     # all_products = product_service.get_all_products()
@@ -68,6 +74,8 @@ def test_product_operations():
 
     category_service = CategoryService()
 
+    # category_ui()
+
     # Afficher toute les categories
     # all_categories = category_service.get_all_categories()
     # print("\n La liste de toute les categories")
@@ -108,6 +116,8 @@ def test_product_operations():
     # print("=========================================================")
     
     supplier_service = SupplierService()
+
+    # supplier_ui()
     
     # Afficher tous les fournisseurs
     # all_suppliers = supplier_service.get_all_suppliers()
@@ -117,12 +127,12 @@ def test_product_operations():
 
 
     # Ajouter un fournisseur
-    success = supplier_service.add_supplier(None, 'Nourene', 'nourene@gmail.com', None, "Rue de 40m")
-    if success == True:
-        print("Ajout d'un nouveau fournisseur a été une réussite.")
-    else:
-        print("Operation de l'ajout d'un nouveau fournisseur a été un echec.")
-        print(success[1][0])
+    # success = supplier_service.add_supplier(None, 'Nourene', 'nourene@gmail.com', None, "Rue de 40m")
+    # if success == True:
+    #     print("Ajout d'un nouveau fournisseur a été une réussite.")
+    # else:
+    #     print("Operation de l'ajout d'un nouveau fournisseur a été un echec.")
+    #     print(success[1][0])
     
     
     # Modifier un fournisseur

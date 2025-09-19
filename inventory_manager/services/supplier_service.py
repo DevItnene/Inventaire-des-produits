@@ -97,12 +97,11 @@ class SupplierService(Supplier):
     # Methode pour afficher les produits par fournisseurs
     def display_products_by_supplier(self):
         suppliers = [supplier.to_dict() for supplier in self.suppliers]
-        print("Affichage de tous les produits groupés par fournisseur :")
         
         for supplier in suppliers:
             products = [product for product in self.products_data if product.get('supplier_id') == supplier.get('id')]
             print(f"\nFournisseur {supplier.get('id')} :")
             for product in products:
-                print(f" - {product.get('id')} : quantité {product.get('quantity')}, prix {product.get('price')} Fcfa")
+                print(f" - id : {product.get('id')}, produit {product.get('name')}, quantité {product.get('quantity')}, prix {product.get('price')} Fcfa")
 
 

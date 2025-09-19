@@ -55,7 +55,7 @@ class ProductService(Product):
         return True
                 
     # Methode pour modifier un produit
-    def update_product(self, name, **update_data):
+    def update_product(self, name, update_data):
         product = self.get_product_by_name(name)[0]
         
         if not product:
