@@ -1,3 +1,3 @@
-nom,quantité,prix,total
-Fanta,400,500,200000
-Cocktail,28,550,15400
+id,name,price,cost,quantity,min_quantity,entry,out,total_sold
+1,Fanta,500,250,400,15,27,32,16000
+1757791546775,Pepsi,500,300,50,10,0,11,5500

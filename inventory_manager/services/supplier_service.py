@@ -28,19 +28,36 @@ class SupplierService(Supplier):
             'address' : address,
         }
 
-        supplier = Supplier(**new_supplier).to_dict()
+        supplier = Supplier(**new_supplier)
 
-        try:
-            self.suppliers.append(supplier)
-            self.data_manager.save_entity('suppliers', supplier)
-            return True
-        except Exception as e:
-            print(f"Une erreur est survenue lors de l'ajout de la nouveau fournisseur : {e}")
-            return False
+        errors = supplier.validate()
+        if errors:
+            return None, errors
+
+        supplier_dict = supplier.to_dict()
+        self.suppliers.append(supplier)
+        self.data_manager.save_entity('suppliers', supplier_dict)
+
+        return True
         
     # Methode pour modifier un fournisseur par son nom
     def update_supplier(self, supplier_name, **update_data):
         success = None
+        suppliers_keys = []
+        invalides_keys = []
+
+        for supplier in self.suppliers:
+            for supp_key in supplier.to_dict().keys():
+                suppliers_keys.append(supp_key)
+            break
+        
+        for key in update_data.keys():
+            if key not in suppliers_keys:
+                invalides_keys.append(key)
+        
+        if invalides_keys:
+            return False, f"Clés invalides : {', '.join(invalides_keys)}. Clés valides : {', '.join(suppliers_keys)}"
+
         for supplier in self.suppliers:
             supplier_dict = supplier.to_dict()
             
@@ -48,11 +65,11 @@ class SupplierService(Supplier):
                 supplier_dict.update(**update_data)
                 success = self.data_manager.update_entity('suppliers', supplier_dict.get('id'), supplier_dict)
                 break
-   
+                
         if success:
             return "Modification reussie !"
         else:
-            return "Modification a echoué !"
+            return f"Modification a echoué ! car le fournisseur {supplier_name} n'existe pas !"
 
     # Methode pour supprimer un fournisseur
     def delete_supplier(self, supplier_name):
@@ -68,12 +85,12 @@ class SupplierService(Supplier):
         if success:
             return "Suppression reussie !"
         else:
-            return "Erreur est survenue lors de la suppression ou le fournisseur n'existe pas."
+            return f"Erreur est survenue lors de la suppression ou le fournisseur {supplier_name} n'existe pas."
 
 
     # Methode pour associer un fournisseur a un produit
-    def association_supplier_product(self, source_entity, destination_entity, source_entity_id, destination_entity_id):
-        result = self.data_manager.association_entity(source_entity, destination_entity, source_entity_id, destination_entity_id, target_key="supplier_id")
+    def association_supplier_product(self, source_entity_id, destination_entity_id ):
+        result = self.data_manager.association_entity('suppliers', 'products', source_entity_id, destination_entity_id, target_key="supplier_id")
 
         return result
     

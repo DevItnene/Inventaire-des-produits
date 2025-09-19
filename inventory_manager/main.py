@@ -77,7 +77,7 @@ def test_product_operations():
 
     # Ajouter une categorie
     # success = category_service.add_category(None, 'Gazeuse', "Boissons dont l'ingrediants a des produits gazeuses")
-    # if success:
+    # if success == True:
     #     print("Ajout d'une nouvelle catégorie a été une réussite.")
     # else:
     #     print("Operation de l'ajout d'une nouvelle catégorie a été un echec.")
@@ -94,7 +94,7 @@ def test_product_operations():
     
     
     # Associer une categorie a un produit
-    # result = category_service.association_categorie_product('categories', 'products', 1757717558642, 2)
+    # result = category_service.association_categorie_product(1757717558642, 2)
     # if result:
     #     print(result)
     # else:
@@ -109,25 +109,34 @@ def test_product_operations():
     
     supplier_service = SupplierService()
     
-    # Afficher toute les fournisseurs
+    # Afficher tous les fournisseurs
     # all_suppliers = supplier_service.get_all_suppliers()
     # print("\n La liste de toute les fournisseurs")
     # for supplier in all_suppliers:
     #     print(supplier)
+
+
+    # Ajouter un fournisseur
+    success = supplier_service.add_supplier(None, 'Nourene', 'nourene@gmail.com', None, "Rue de 40m")
+    if success == True:
+        print("Ajout d'un nouveau fournisseur a été une réussite.")
+    else:
+        print("Operation de l'ajout d'un nouveau fournisseur a été un echec.")
+        print(success[1][0])
     
     
     # Modifier un fournisseur
-    # result = supplier_service.update_supplier('Ramadane', phone=66012250)
+    # result = supplier_service.update_supplier('Ramadane', name="Djour")
     # print(result)
     
     
     # Suppression d'un fournisseur par son nom
-    # result = supplier_service.delete_supplier('Ramadane')
+    # result = supplier_service.delete_supplier('Djour')
     # print(result)
     
     
     # Associer un fournisseur a un produit
-    # result = supplier_service.association_supplier_product('suppliers', 'products', 2, 2)
+    # result = supplier_service.association_supplier_product(2, 1757791546775)
     # if result:
     #     print(result)
     # else:
@@ -190,15 +199,15 @@ def test_product_operations():
     
     
     # print("============ Produit le plus/moins vendu ============")
-    # tabulate_dict_data(report_service.more__less_sold_products())
+    # tabulate_dict_data(report_service.more_less_sold_products())
     
     
     # print("============ Valorisation de stock total ============")
-    # print(report_service.valuation_of_stocks())
+    # tabulate_dict_data(report_service.valuation_of_stocks())
 
 
-    print("============ Exporter des rapports en CSV ============")
-    print(report_service.export_report())
+    # print("============ Exporter des rapports en CSV ============")
+    # report_service.export_report()
     
 
     

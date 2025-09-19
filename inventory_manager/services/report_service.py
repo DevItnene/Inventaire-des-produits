@@ -66,10 +66,12 @@ class ReportService:
     
     
   # Methode pour afficher le produit le plus vendu et le moins vendu
-  def more__less_sold_products(self):
-    products = self.stock_service.stock_valuation()
-    top_sold = max(products, key=lambda x : x['total'])
-    less_sold = min(products, key=lambda x : x['total'])
+  def more_less_sold_products(self):
+    products = self.stock_inventory_report()
+    top_sold = max(products, key=lambda x : (x['price'] * x['out']))
+    less_sold = min(products, key=lambda x : (x['price'] * x['out']))
+    top_sold['total_sold'] = top_sold['price'] * top_sold['out']
+    less_sold['total_sold'] = less_sold['price'] * less_sold['out']
     return [top_sold, less_sold]
   
 
@@ -78,12 +80,13 @@ class ReportService:
     products = self.stock_service.stock_valuation()
     total_stock = 0
     for product in products:
-      total_stock += product['total']
+      total_stock += (product['quantité'] * product['prix'])
     
-    return f"Tout le stock disponible vaut {total_stock} Fcfa"
+    return [{"Valeur du stock total (fcfa)" : total_stock}]
   
   # Methode pour exporter des rapports en format JSON/CSV
   def export_report(self):
+    exit  = False
     print('='*100)
     print("Que voulez-vous exporter en un fichier CSV ? :")
     print("\n1. Rapport d'inventaire du stock")
@@ -91,11 +94,14 @@ class ReportService:
     print("3. Valorisation de stock total\n")
     while True:
       reponse = input("Veuillez choisir entre 1, 2 ou 3 : ")
-      if reponse not in ['1', '2', '3']:
-        print("Erreur : choix invalide, choississez entre 1, 2 ou 3 !\n")
+      if reponse not in ['1', '2', '3', 'n', 'N']:
+        print("Erreur : choix invalide, choississez entre 1, 2 ou 3 !")
+        print("Ou tapez n pour quitter !\n")
+      elif reponse.lower() == 'n':
+        exit = True
+        break
       else:
         break
-    
     if reponse == '1':
       inventory_report = self.stock_inventory_report()
       try:
@@ -105,7 +111,7 @@ class ReportService:
       except Exception as e:
         print(f"Une erreur est survenue lors de la création du fichier CSV : {e.__class__}")
     elif reponse == '2':
-      inventory_report = self.more__less_sold_products()
+      inventory_report = self.more_less_sold_products()
       try:
         inventory = pd.DataFrame(inventory_report) 
         inventory.to_csv(MORE_LESS_SOLD_PRODUCT_FILE_PATH, index=False, encoding="utf-8")
@@ -120,6 +126,7 @@ class ReportService:
         print("Le fichier de rapport de la valorisation du stock a été crée avec succès.")
       except Exception as e:
         print(f"Une erreur est survenue lors de la création du fichier CSV : {e.__class__}")
-      
+    elif exit:
+      return None  
 
     

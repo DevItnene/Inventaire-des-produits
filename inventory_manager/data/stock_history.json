@@ -11,6 +11,11 @@
       "date": "02-01-2025"
     },
     {
+      "produit": "Coca-Cola",
+      "out_of_stock": 12,
+      "date": "02-01-2025"
+    },
+    {
       "produit": "Cocktail",
       "out_of_stock": 13,
       "date": "15/09/2025 à 18:28:56"
@@ -19,6 +24,21 @@
       "produit": "Fanta",
       "entry_stock": 17,
       "date": "15/09/2025 à 18:31:22"
+    },
+    {
+      "produit": "Fanta",
+      "out_of_stock": 15,
+      "date": "02-01-2025"
+    },
+    {
+      "produit": "Cocktail",
+      "entry_stock": 12,
+      "date": "18/09/2025 à 19:04:15"
+    },
+    {
+      "produit": "Fanta",
+      "out_of_stock": 17,
+      "date": "18/09/2025 à 19:05:03"
     }
   ]
 }
