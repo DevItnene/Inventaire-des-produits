@@ -39,6 +39,26 @@
       "produit": "Fanta",
       "out_of_stock": 17,
       "date": "18/09/2025 à 19:05:03"
+    },
+    {
+      "produit": "Cocktail",
+      "entry_stock": 1,
+      "date": "20/09/2025 à 09:45:14"
+    },
+    {
+      "produit": "Fanta",
+      "entry_stock": 10,
+      "date": "20/09/2025 à 09:49:18"
+    },
+    {
+      "produit": "Fanta",
+      "out_of_stock": 10,
+      "date": "20/09/2025 à 09:49:41"
+    },
+    {
+      "produit": "Fanta",
+      "out_of_stock": 5,
+      "date": "20/09/2025 à 12:39:28"
     }
   ]
 }

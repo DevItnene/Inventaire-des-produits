@@ -17,15 +17,15 @@ class ProductService(Product):
     
     # Methode pour obtenir un produit par son nom, id de sa categorie ou son sku
     def get_product_by_name(self, product_name=None, category_id=None, sku=None):
+
         result = []
         for product in self.products:
             product_dict = product.to_dict()
             if product_dict.get('name') == product_name or product_dict.get('category_id') == category_id or product_dict.get('sku') == sku:
                 result.append(product)
+
         if result:
             return result
-
-        return None
     
     # Methode pour ajouter un produit
     def add_product(self, name, description, category_id, supplier_id, price, cost, quantity, min_quantity, sku="", id=None):
@@ -77,9 +77,15 @@ class ProductService(Product):
         
     # Methode pour supprimer un produit
     def delete_product(self, product_name):
+        product = self.get_product_by_name(product_name)
+        
+        if product == None:
+            return False, "Produit non trouvé !"
+
         try:
             product = self.get_product_by_name(product_name)[0].to_dict()
-            return self.data_manager.delete_entity(entity='products', entity_id=product.get('id'), entity_name=product.get('name'))
+            self.data_manager.delete_entity(entity='products', entity_id=product.get('id'), entity_name=product.get('name'))
+            return True        
         except AttributeError:
             return False
 

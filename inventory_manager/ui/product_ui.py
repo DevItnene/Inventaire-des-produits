@@ -1,5 +1,6 @@
 # Importations concernant les produits
 from services.product_service import ProductService
+from models.product import Product
 
 def product_ui():
     product_service = ProductService()
@@ -72,17 +73,65 @@ def product_ui():
             elif errors:
                 print(errors[0])
         case '4':
-            print('\n', '='*10, "Suppression d'un fournisseur par son nom", '='*10)
+            print('\n', '='*10, "Suppression d'un produit par son nom", '='*10)
 
-            supplier_name = input("\nVeuillez entrer le nom du fournisseur que vous voulez supprimer : ")
-            result = supplier_service.delete_supplier(supplier_name)
-            print(result)
+            product_name = input("\nVeuillez entrer le nom du produit que vous voulez supprimer : ")
+
+            delete = product_service.delete_product(product_name)
+            if delete == True:
+                print('Suppression reussie.')
+            else:
+                print('La suppression a été un echec.', delete[1])
         
         case '5':
-            print('\n', '='*10, "Affichage de tous les produits groupés par fournisseurs", '='*10)
+            print('\n', '='*10, "Rechercher d'un produit par son nom, categort_id ou sku", '='*10)
+            print("1. Recherche par nom du produit")
+            print("2. Recherche par category_id du produit")
+            print("3. Recherche par SKU du produit")
+            print("4. Quitter le programme")
+            while True:
+                reponse = input("\nVeuillez choisir entre 1 et 4 : ")
+                if reponse not in ['1', '2', '3', '4']:
+                    print("Erreur choix invalide: choississez entre 1 et 4\n")
+                    continue
+                elif reponse == '4':
+                    return None
+                else:
+                    break
+            if reponse == '1':
+                product = input("\nVeuillez entrer le nom du produit que vous recherchez : ")
+                
+                result_by_product_name = product_service.get_product_by_name(product_name=product)
+                if result_by_product_name == None:
+                    print(f"Le produit {product} n'existe pas")
+                else:
+                    print("\n", '*'*5, "Resultat de la recherche", '*'*5, "\n")
+                    print(result_by_product_name[0])
+            elif reponse == '2':
+                try:
+                    categorie_id = int(input("\nVeuillez entrer le categorie_id du produit que vous recherchez : "))
+                except:
+                    print("Valeur invalide")
+                    return None
+                
+                results_by_category_id = product_service.get_product_by_name(category_id=categorie_id)
+                if results_by_category_id == None:
+                    print(f"Le produit {product} n'existe pas")
+                else:
+                    print("\n", '*'*5, "Resultat de la recherche", '*'*5, "\n")
+                    for product in results_by_category_id:
+                        print(product)
 
-            supplier_service.display_products_by_supplier()
-        
+            elif reponse == '3':
+                sku = input("\nVeuillez entrer le SKU du produit que vous recherchez : ")
+                
+                result_by_product_sku = product_service.get_product_by_name(sku=sku)
+                if result_by_product_sku == None:
+                    print(f"Le produit {product} n'existe pas")
+                else:
+                    print("\n", '*'*5, "Resultat de la recherche", '*'*5, "\n")
+                    for product in result_by_product_sku:
+                        print(product)
         case '6':
             return
 

@@ -87,8 +87,7 @@ class ReportService:
   # Methode pour exporter des rapports en format JSON/CSV
   def export_report(self):
     exit  = False
-    print('='*100)
-    print("Que voulez-vous exporter en un fichier CSV ? :")
+    print("\nQue voulez-vous exporter en un fichier CSV ? :")
     print("\n1. Rapport d'inventaire du stock")
     print("2. Produit le plus/moins vendu")
     print("3. Valorisation de stock total\n")
